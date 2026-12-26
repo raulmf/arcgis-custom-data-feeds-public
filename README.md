@@ -71,16 +71,25 @@ flowchart TB
 
 The CDF provider adapts the external API's JSON into features for ArcGIS Server. Portal references the resulting feature service through a feature layer. The IdP connections represent authentication relationships; the exact OAuth2 flow depends on the deployment.
 
-## Projects in this repository
+## DuckDB demo at the 2025 Esri Spain User Conference
+
+[Watch the talk on YouTube from 2:50](https://www.youtube.com/watch?v=kHJsFQVx1eo&t=170s)
+
+I used four DuckDB connectors to show how ArcGIS Enterprise can serve taxi trip data stored in Parquet. Each example answers a different question about the trips.
+
+| Connector | What the map shows |
+| --- | --- |
+| [DuckDB binning](duckdb-binning/README.md) | New York City taxi points filtered by pickup time and passenger count. The current code returns individual points without aggregating them into bins. |
+| [DuckDB points](duckdb-points-cu2025/README.md) | Pickup locations in Porto, with a filter for individual taxis. |
+| [DuckDB honeycombs](duckdb-honeycombs-cu2025/README.md) | Pickup counts by H3 hexagon, highlighting areas with the most activity. |
+| [DuckDB origin-destination](duckdb-od-cu2025/README.md) | Straight lines connecting each pickup to its drop-off, with filters for taxi and date. |
+
+## Other projects in this repository
 
 | Project | Purpose |
 | --- | --- |
 | [Databricks provider](databricks-provider/README.md) | Connects feature services to Databricks SQL for analytical queries and Lakebase for editable data. |
 | [Databricks builder](databricks-builder/README.md) | Companion app for browsing metadata, configuring spatial fields, and publishing services using a separately deployed provider. |
-| [DuckDB binning](duckdb-binning/README.md) | Queries Parquet taxi points with DuckDB; the current example does not implement bin aggregation. |
-| [DuckDB points](duckdb-points-cu2025/README.md) | Point-data example using taxi trip data. |
-| [DuckDB honeycombs](duckdb-honeycombs-cu2025/README.md) | Hexagonal aggregation example for taxi trip data. |
-| [DuckDB origin-destination](duckdb-od-cu2025/README.md) | Origin-destination example for taxi trips. |
 | [FIWARE](fiware-app/README.md) and [dynamic FIWARE](fiware-app-dynamic/README.md) | Provider experiments that fetch entities from an Orion context broker API. |
 
 ## Background and credits
